@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090a0f">
+    <title>REAL</title>
+    <style>
+        :root {
+            --bg: #090a0f;
+            --panel: rgba(18, 20, 31, 0.82);
+            --panel-border: rgba(255, 255, 255, 0.09);
+            --text: #f7f8fc;
+            --muted: #9ba3b4;
+            --accent: #8aa7ff;
+            --accent-strong: #6689ff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 15% 15%, rgba(70, 95, 170, 0.15), transparent 28rem),
+                radial-gradient(circle at 85% 80%, rgba(100, 70, 160, 0.10), transparent 24rem),
+                var(--bg);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: linear-gradient(to bottom, black, transparent 85%);
+        }
+
+        .shell {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 64px 0 40px;
+        }
+
+        header {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(32px, 5vw, 58px);
+            line-height: 1;
+            letter-spacing: -2px;
+        }
+
+        .description {
+            max-width: 420px;
+            margin: 0 0 4px;
+            color: var(--muted);
+            line-height: 1.9;
+        }
+
+        .file-card {
+            min-height: 190px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--panel-border);
+            border-radius: 20px;
+            background: var(--panel);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+            backdrop-filter: blur(14px);
+        }
+
+        .card-body {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+        }
+
+        .file-name { min-width: 0; }
+
+        .file-name h2 {
+            margin: 0 0 7px;
+            font-size: 18px;
+            overflow-wrap: anywhere;
+        }
+
+        .file-meta {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer {
+            margin-top: 22px;
+            color: #737b8b;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            .shell { width: min(100% - 24px, 1120px); padding-top: 36px; }
+            header { align-items: start; flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <main class="shell">
+        <header>
+            <div>
+                <p class="eyebrow">REAL</p>
+                <h1>مرحبًا بك</h1>
+            </div>
+            <p class="description">الموقع التعريفي لمشروع REAL. ستجد هنا أخباره ومعلوماته عند توفرها.</p>
+        </header>
+
+        <section class="file-card" aria-labelledby="about-title">
+            <div class="card-body">
+                <div class="file-name">
+                    <h2 id="about-title">عن REAL</h2>
+                    <span class="file-meta">هذه الصفحة مخصصة لنشر معلومات المشروع وتحديثاته.</span>
+                </div>
+            </div>
+        </section>
+
+        <footer>REAL</footer>
+    </main>
+</body>
+</html>
